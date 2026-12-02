@@ -176,8 +176,8 @@ github.com/segmentio/ksuid v1.0.4 h1:sBo2BdShXjmcugAMwjugoGUdUV0pcxY5mW4xKRn3v4c
 github.com/segmentio/ksuid v1.0.4/go.mod h1:/XUiZBD3kVx5SmUOl55voK5yeAbBNNIed+2O73XgrPE=
 github.com/slack-go/slack v0.36.0 h1:YZTAijN2MWhKgpH22kxcygiRK+V9N+UW8yXlPIMpoOo=
 github.com/slack-go/slack v0.36.0/go.mod h1:D7yMVdS5Yidk5fDP+U6aySggGrRV9Gzs5L5nr7C5DoM=
-github.com/slackmgr/core v0.34.0 h1:QJg3ZHyzfhkVU6pbMLiTxeW9kcu2lKcgr8qB+qK6XGY=
-github.com/slackmgr/core v0.34.0/go.mod h1:GM64bu6LYzj6b0eKpvrtR2XAokeJFDliebRJa+nGBxQ=
+github.com/slackmgr/core v0.35.0 h1:tPmPIsFB8IPziTNp2bB+i2FxjIcMPCXLDdk3CrxkfBg=
+github.com/slackmgr/core v0.35.0/go.mod h1:GM64bu6LYzj6b0eKpvrtR2XAokeJFDliebRJa+nGBxQ=
 github.com/slackmgr/plugins/dynamodb v0.4.4 h1:bdlxI6S4/BA4zMOjH4BdMpeCDVsy5ZclyZZMkgmL+/8=
 github.com/slackmgr/plugins/dynamodb v0.4.4/go.mod h1:xa4moaoUQAbQSN/2J0Qk6ujGrxLmpmVioBwL05RolXA=
 github.com/slackmgr/plugins/oidc v0.2.1 h1:D/Jjb5pjumxNPoQZB3PQR6v2EbuX9ahpuW5bcdpf6JU=
