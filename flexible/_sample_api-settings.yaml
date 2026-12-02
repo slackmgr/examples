@@ -1,6 +1,7 @@
 routingRules:
   - name: Team A
     description: Team A alerts
+    owner: team-a    # optional, free text: returned by GET /mappings/match?routeKey=<key> (no default)
     equals:
       - "a"
     hasPrefix:
@@ -10,6 +11,7 @@ routingRules:
     channel: CXXXXXXXXXXX
   - name: Team B
     description: Team B alerts
+    owner: team-b
     equals:
       - "b"
     hasPrefix:
@@ -25,7 +27,7 @@ routingRules:
 # API keys, used when API_AUTH_MODE is apikeys or both. Only the SHA-256 hash of each key is stored.
 # Generate a key and its hash with: make apikey
 # Keys can be added, rotated and revoked at runtime: this file is hot-reloaded.
-# Scopes: alerts:write (send alerts), alerts:test (POST /alerts-test), config:read (GET /mappings, /channels), * (all)
+# Scopes: alerts:write (send alerts), alerts:test (POST /alerts-test), config:read (GET /mappings, /mappings/match, /channels), * (all)
 #
 # apiKeys:
 #   - id: alertmanager                 # the client ID, logged with each request and used by accessRules (no ":")

@@ -87,6 +87,7 @@ Alerts are routed to Slack channels via `routingRules` in `api-settings.yaml`. R
 ```yaml
 routingRules:
   - name: Team A
+    owner: team-a   # optional
     hasPrefix: ["a-", "a/"]
     channel: CXXXXXXXXXXX
   - name: Fallback
@@ -94,9 +95,15 @@ routingRules:
     channel: CZZZZZZZZZZZ
 ```
 
+The optional `owner` (free text, typically a team, no default) lets other applications look up who owns a route key with `GET /mappings/match?routeKey=<key>` (or `MatchRoute` in the [go-client](https://github.com/slackmgr/go-client)), which returns the matching rule:
+
+```sh
+curl 'http://localhost:8080/mappings/match?routeKey=a-payments'
+```
+
 ## Authentication
 
-The REST API of the flexible example is open by default (`API_AUTH_MODE=off`). Authentication is wired in [`flexible/auth.go`](flexible/auth.go). When it is enabled, all endpoints except `GET /ping` and `GET /openapi.yaml` require credentials with a scope: `alerts:write` (send alerts), `alerts:test` (`POST /alerts-test`), `config:read` (`GET /mappings`, `GET /channels`) or `*` (all).
+The REST API of the flexible example is open by default (`API_AUTH_MODE=off`). Authentication is wired in [`flexible/auth.go`](flexible/auth.go). When it is enabled, all endpoints except `GET /ping` and `GET /openapi.yaml` require credentials with a scope: `alerts:write` (send alerts), `alerts:test` (`POST /alerts-test`), `config:read` (`GET /mappings`, `GET /mappings/match`, `GET /channels`) or `*` (all).
 
 ### API keys
 
