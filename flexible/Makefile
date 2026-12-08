@@ -9,6 +9,9 @@ API_CLIENT_BINDING ?= fill
 OIDC_ISSUER_URL ?= http://localhost:8081/realms/slackmgr
 OIDC_AUDIENCE ?= slackmgr-api
 
+# Routing of alerts to single users, as direct messages (see recipient.go): off or email
+RECIPIENT_ROUTING ?= off
+
 init: modules
 
 modules:
@@ -55,6 +58,7 @@ run-with-in-memory-queues-and-postgres: compile
 	API_CLIENT_BINDING=$(API_CLIENT_BINDING) \
 	OIDC_ISSUER_URL=$(OIDC_ISSUER_URL) \
 	OIDC_AUDIENCE=$(OIDC_AUDIENCE) \
+	RECIPIENT_ROUTING=$(RECIPIENT_ROUTING) \
 	API_ALERTS_PER_SECOND=3 \
 	API_ALLOWED_BURST=20 \
 	REDIS_ADDR=localhost:6379 \
@@ -78,6 +82,7 @@ run-with-redis-queues-and-postgres: compile
 	API_CLIENT_BINDING=$(API_CLIENT_BINDING) \
 	OIDC_ISSUER_URL=$(OIDC_ISSUER_URL) \
 	OIDC_AUDIENCE=$(OIDC_AUDIENCE) \
+	RECIPIENT_ROUTING=$(RECIPIENT_ROUTING) \
 	API_ALERTS_PER_SECOND=0.5 \
 	API_ALLOWED_BURST=8 \
 	REDIS_ADDR=localhost:6379 \
@@ -101,6 +106,7 @@ run-with-sqs-queues-and-dynamodb: compile
 	API_CLIENT_BINDING=$(API_CLIENT_BINDING) \
 	OIDC_ISSUER_URL=$(OIDC_ISSUER_URL) \
 	OIDC_AUDIENCE=$(OIDC_AUDIENCE) \
+	RECIPIENT_ROUTING=$(RECIPIENT_ROUTING) \
 	API_ALERTS_PER_SECOND=3 \
 	API_ALLOWED_BURST=20 \
 	REDIS_ADDR=localhost:6379 \

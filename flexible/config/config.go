@@ -24,12 +24,20 @@ type Config struct {
 	APISettingsFilename     string
 	APIAlertsPerSecond      float64
 	APIAllowedBurst         int
+	MentionLookupTimeoutMs  int
+	RecipientRouting        string
 	Aws                     AwsConfig
 	Postgres                PostgresConfig
 	Slack                   SlackConfig
 	Redis                   RedisConfig
 	Auth                    AuthConfig
 }
+
+// Recipient routing modes (RECIPIENT_ROUTING), see recipient.go.
+const (
+	RecipientRoutingOff   = "off"   // recipient keys are ignored: alerts are routed by route key (default)
+	RecipientRoutingEmail = "email" // a recipient key that is an email address routes the alert to that Slack user
+)
 
 // Authentication modes of the REST API (API_AUTH_MODE).
 const (
@@ -119,6 +127,8 @@ func New() *Config {
 		APISettingsFilename:     GetEnvIfSet("API_SETTINGS_FILENAME", "api-settings.yaml"),
 		APIAlertsPerSecond:      GetEnvFloat64IfSet("API_ALERTS_PER_SECOND", 1),
 		APIAllowedBurst:         GetEnvIntIfSet("API_ALLOWED_BURST", 5),
+		MentionLookupTimeoutMs:  GetEnvIntIfSet("API_MENTION_LOOKUP_TIMEOUT_MS", 0),
+		RecipientRouting:        GetEnvIfSet("RECIPIENT_ROUTING", RecipientRoutingOff),
 		Aws: AwsConfig{
 			Region:               GetEnvIfSet("AWS_REGION", ""),
 			Key:                  GetEnvIfSet("AWS_ACCESS_KEY_ID", ""),
@@ -202,6 +212,8 @@ func (c *Config) GetAPICfg() *managerconfig.APIConfig {
 	apiCfg.SlackClient.BotToken = c.Slack.BotToken
 	apiCfg.SlackClient.AppToken = c.Slack.AppToken
 	apiCfg.EncryptionKey = c.EncryptionKey
+	// Total time for looking up email mentions and user group handles per request. Zero means the default (5 seconds).
+	apiCfg.MentionLookupTimeoutMs = c.MentionLookupTimeoutMs
 	apiCfg.RateLimitPerAlertChannel = &managerconfig.RateLimitConfig{
 		AlertsPerSecond: c.APIAlertsPerSecond,
 		AllowedBurst:    c.APIAllowedBurst,

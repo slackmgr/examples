@@ -50,6 +50,10 @@ func mainImpl() (retErr error) {
 	managerCfg.SlackClient.BotToken = os.Getenv("SLACK_BOT_TOKEN")
 	managerCfg.SlackClient.AppToken = os.Getenv("SLACK_APP_TOKEN")
 
+	// This example runs a single manager instance, so no channel locker is needed. Multi-instance deployments
+	// (e.g. in k8s) must set a channel locker instead (see the flexible example).
+	managerCfg.IsSingleInstanceDeployment = true
+
 	// Create a minimal API config.
 	apiCfg := managerconfig.NewDefaultAPIConfig()
 	apiCfg.SlackClient.BotToken = os.Getenv("SLACK_BOT_TOKEN")

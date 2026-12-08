@@ -9,6 +9,7 @@ out/
 target/
 postgres_data/
 flexible/flexible
+minimal/minimal
 
 # Test binary, built with `go test -c`
 *.test

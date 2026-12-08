@@ -1,0 +1,11 @@
+{
+    "correlationId": "foo-dm-1",
+    "header": ":status: Your batch job failed",
+    "text": "Batch job `foo` failed. Sent as a direct message to the recipient (requires RECIPIENT_ROUTING=email).",
+    "severity": "error",
+    "issueFollowUpEnabled": true,
+    "autoResolveSeconds": 600,
+    "recipientKey": "jane@example.com",
+    "routeKey": "a",
+    "fallbackText": "Batch job foo failed"
+}

@@ -41,10 +41,12 @@ make run
 **4. Send a test alert**
 
 ```bash
-curl -X POST http://localhost:8080/alert \
+curl -X POST http://localhost:8080/alerts \
   -H 'Content-Type: application/json' \
   -d @test-alerts/alert1.json
 ```
+
+`test-alerts/alert-mentions.json` shows the mention forms (see [Slack mentions](#slack-mentions)).
 
 ## The flexible example
 
@@ -77,6 +79,8 @@ Key environment variables:
 | `API_CLIENT_BINDING` | `fill` | Set the alert `client` to the authenticated client ID: `fill`, `override` or `off` |
 | `OIDC_ISSUER_URL` | — | Issuer of OIDC/OAuth2 access tokens (modes `oidc` and `both`) |
 | `OIDC_AUDIENCE` | `slackmgr-api` | Required audience of access tokens |
+| `RECIPIENT_ROUTING` | `off` | Routing of alerts to single users, as direct messages: `off` or `email` (see [Direct messages](#direct-messages)) |
+| `API_MENTION_LOOKUP_TIMEOUT_MS` | `5000` | Total time for looking up email mentions and user group handles per request (100–10000) |
 
 Settings files (`api-settings.yaml`, `manager-settings.yaml`) are hot-reloaded every 10 seconds — no restart needed when changing routing rules or admin lists.
 
@@ -100,6 +104,31 @@ The optional `owner` (free text, typically a team, no default) lets other applic
 ```sh
 curl 'http://localhost:8080/mappings/match?routeKey=a-payments'
 ```
+
+## Slack mentions
+
+Mentions notify only in the alert `text` and in escalation `slackMentions`. Besides Slack's own syntax (`<@U…>`, `<!subteam^S…>`, `<!here>`, `<!channel>`), users can be mentioned by email address (`<@jane@example.com>`) and user groups by handle (`@oncall`): the API translates them before the alert is queued, within `API_MENTION_LOOKUP_TIMEOUT_MS`. Unknown addresses are posted as plain text, and a failed lookup never fails the alert. Each mention notifies at most once an hour per issue.
+
+```bash
+# Replace jane@example.com and @oncall in the file with an address and a user group handle in your workspace
+curl -X POST http://localhost:8080/alerts -H 'Content-Type: application/json' -d @test-alerts/alert-mentions.json
+```
+
+See the [core README](https://github.com/slackmgr/core#slack-mentions) for all forms and rules.
+
+## Direct messages
+
+Alerts can be sent to a single Slack user, as a direct message, with the alert field `recipientKey`. Which user a key means is decided by a pluggable recipient resolver. The flexible example wires a simple one in [`flexible/recipient.go`](flexible/recipient.go): with `RECIPIENT_ROUTING=email`, a recipient key that is an email address is sent to the Slack user with that address. Other keys fall back to the `routeKey`.
+
+```bash
+cd flexible
+make run-with-redis-queues-and-postgres RECIPIENT_ROUTING=email
+
+# Replace jane@example.com in the file with the address of a user in your workspace
+curl -X POST http://localhost:8080/alerts -H 'Content-Type: application/json' -d @test-alerts/alert-direct-message.json
+```
+
+The example resolver lets every client send to every user. A real resolver would map opaque keys to users and check that the authenticated client may send to them. Direct messages need the `im:history`, `im:read` and `im:write` bot scopes and the App Home Messages tab from the core `manifest.json`: reinstall the Slack app if it was created from an older manifest. See the [core README](https://github.com/slackmgr/core#alert-routing-to-single-users) for details.
 
 ## Authentication
 

@@ -53,7 +53,7 @@ func mainImpl() (retErr error) {
 
 	// Create a new channel locker with redis as the backend.
 	// This is used to prevent multiple manager instances from processing the same channel simultaneously.
-	// In a single instance setup, the channel locker is not necessary. The manager will default to no locking.
+	// In a single instance setup, the channel locker is not necessary, if the manager config sets IsSingleInstanceDeployment.
 	// In a multi-instance setup (e.g in k8s), the channel locker is very much necessary.
 	channelLocker := managerpkg.NewRedisChannelLocker(redisClient)
 
@@ -129,6 +129,12 @@ func mainImpl() (retErr error) {
 	// Enable authentication of the REST API, according to API_AUTH_MODE (off by default). See auth.go.
 	if err := configureAuth(ctx, cfg, apiServer, logger); err != nil {
 		return fmt.Errorf("failed to configure API authentication: %w", err)
+	}
+
+	// Enable routing of alerts to single users (direct messages), according to RECIPIENT_ROUTING (off by default).
+	// See recipient.go.
+	if err := configureRecipientRouting(cfg, apiServer); err != nil {
+		return fmt.Errorf("failed to configure recipient routing: %w", err)
 	}
 
 	// Start the manager and API server in separate goroutines.

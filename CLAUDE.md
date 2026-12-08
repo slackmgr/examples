@@ -94,7 +94,7 @@ The flexible example demonstrates swapping backends via env vars:
 | Channel locking | hardcoded Redis | `NoopChannelLocker` for single-instance |
 | Metrics | `ENABLE_METRICS` | Prometheus on `METRICS_PORT` (default 9090) |
 
-Channel locking (`manager.ChannelLocker`) prevents concurrent processing of the same Slack channel across multiple instances. Required for distributed deployments (e.g., k8s); use `NoopChannelLocker` for single-instance.
+Channel locking (`manager.ChannelLocker`) prevents concurrent processing of the same Slack channel across multiple instances. Required for distributed deployments (e.g., k8s). Without a locker, the manager refuses to start unless `ManagerConfig.IsSingleInstanceDeployment` is true (then it uses `NoopChannelLocker`); the minimal example sets it.
 
 ### Settings vs Config
 
@@ -112,7 +112,11 @@ Alerts are routed to Slack channels via `routingRules` in `api-settings.yaml`. R
 ### Sending test alerts
 
 ```sh
-curl -X POST http://localhost:8080/alert -H 'Content-Type: application/json' -d @minimal/test-alerts/alert1.json
+curl -X POST http://localhost:8080/alerts -H 'Content-Type: application/json' -d @minimal/test-alerts/alert1.json
 ```
 
-Key alert fields: `correlationId` (for deduplication), `routeKey` (for channel routing), `severity`, `autoResolveSeconds`.
+Key alert fields: `correlationId` (for deduplication), `routeKey` (for channel routing), `severity`, `autoResolveSeconds`. `test-alerts/alert-mentions.json` demonstrates mentions; `flexible/test-alerts/alert-direct-message.json` demonstrates `recipientKey` (direct messages).
+
+### Recipient routing (flexible example)
+
+`RECIPIENT_ROUTING=off|email` (wired in `recipient.go`) sets a `types.RecipientResolver` with `Server.WithRecipientResolver`. The example resolver maps email address keys to Slack users and does no authorization. Keep the default `off`.

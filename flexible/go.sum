@@ -176,8 +176,8 @@ github.com/segmentio/ksuid v1.0.4 h1:sBo2BdShXjmcugAMwjugoGUdUV0pcxY5mW4xKRn3v4c
 github.com/segmentio/ksuid v1.0.4/go.mod h1:/XUiZBD3kVx5SmUOl55voK5yeAbBNNIed+2O73XgrPE=
 github.com/slack-go/slack v0.36.0 h1:YZTAijN2MWhKgpH22kxcygiRK+V9N+UW8yXlPIMpoOo=
 github.com/slack-go/slack v0.36.0/go.mod h1:D7yMVdS5Yidk5fDP+U6aySggGrRV9Gzs5L5nr7C5DoM=
-github.com/slackmgr/core v0.36.0 h1:F2msEQKe2+gcmyDQwH/6kM26e+qzAtbdFZoJmOIV4gc=
-github.com/slackmgr/core v0.36.0/go.mod h1:qYlzwxTNdb0J4UhxwSP5niK4W781krScn2+WscBVnks=
+github.com/slackmgr/core v0.38.0 h1:Gongf7ruqJ+dMlunvKre8q4/q4t9wrsW/nFxENdTo54=
+github.com/slackmgr/core v0.38.0/go.mod h1:clIlrgmlDuPz24fjhbulyP9uwpMNKyGyEuAZC2Rkdds=
 github.com/slackmgr/plugins/dynamodb v0.4.5 h1:bXO1bGP8XC7A3R+ppd3ZnUdBRox6BQKqVjn1sTOQBqg=
 github.com/slackmgr/plugins/dynamodb v0.4.5/go.mod h1:ivDnXrEUxgbNYf+M9odsIBoZwQV7sgIBwCycNXdnvSU=
 github.com/slackmgr/plugins/oidc v0.2.2 h1:LmSlOzLFyTdpr2mJPSropjuAtcNVr9RKXnEmL7JD3sI=
@@ -186,8 +186,8 @@ github.com/slackmgr/plugins/postgres v0.8.3 h1:p4N40WAA4vtZeFonSdUF9+OPqQ4CCbgwB
 github.com/slackmgr/plugins/postgres v0.8.3/go.mod h1:jiQOh33LA0DUSgcKRLPNMUjv7kR8zpKZsBE6MWV2Me4=
 github.com/slackmgr/plugins/sqs v0.3.4 h1:hEpO7EKbRc7D1lJgNEHOY10eJ/HQ1OmD2MjA2q78nl0=
 github.com/slackmgr/plugins/sqs v0.3.4/go.mod h1:KNLzRnhvfvFSf3NpM+ANhb7F/FrbCttOIKMxImIuCco=
-github.com/slackmgr/types v0.17.0 h1:L8YoyQvAuqY++qKfbN9GQ5eMgPZgc9sr0xtjOClAOTc=
-github.com/slackmgr/types v0.17.0/go.mod h1:rbmGDdhIPA6S9WVuE9hUUVp5m+WUTuS+xBR1YADqBHU=
+github.com/slackmgr/types v0.19.0 h1:lNrfj0xjTyjck/DMd6BRJkkBvw+GcfhJh8fjxkH7Zr8=
+github.com/slackmgr/types v0.19.0/go.mod h1:rbmGDdhIPA6S9WVuE9hUUVp5m+WUTuS+xBR1YADqBHU=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
 github.com/stretchr/objx v0.4.0/go.mod h1:YvHI0jy2hoMjB+UWwv71VJQ9isScKT/TqJzVSSt89Yw=
 github.com/stretchr/objx v0.5.0/go.mod h1:Yh+to48EsGEfYuaHDzXPcE3xhTkx73EhmCGUpEOglKo=

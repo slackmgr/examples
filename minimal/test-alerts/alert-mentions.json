@@ -1,0 +1,17 @@
+{
+    "correlationId": "foo-mentions-1",
+    "header": ":status: App error with mentions",
+    "text": "App `foo` is failing.\nOwner: <@jane@example.com|Jane> (email mention, replace with a real address in your workspace)\nOn call: @oncall (user group handle)\nHandles in code are ignored: `@Override`",
+    "severity": "warning",
+    "issueFollowUpEnabled": true,
+    "autoResolveSeconds": 600,
+    "routeKey": "a",
+    "fallbackText": "App foo is failing",
+    "escalation": [
+        {
+            "severity": "error",
+            "delaySeconds": 60,
+            "slackMentions": ["<!here>", "<@jane@example.com>"]
+        }
+    ]
+}
