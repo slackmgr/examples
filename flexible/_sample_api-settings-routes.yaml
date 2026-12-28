@@ -1,0 +1,31 @@
+# Routing with routes (core v0.48.0 or later): one entry per team, with a channel for each alert type.
+# Copy it to api-settings.yaml to use it instead of _sample_api-settings.yaml. A file cannot have both routes and
+# routingRules. API keys and access rules are the same in both formats: see _sample_api-settings.yaml.
+
+# A key also matches route keys that start with the key followed by one of these: "a" matches "a", "a-foo" and "a/foo".
+keySeparators: ["-", "_", "/"]
+
+# Alert types that never use the default channels. Each of them must have a fallback channel.
+strictAlertTypes: [compliance]
+
+# Channels for alerts that no route matches, or whose route has no channel for the alert type. "default" is required.
+fallback:
+  channels:
+    default: CZZZZZZZZZZZ
+    compliance: CZZZZZZZZZZY
+
+# The longest matching key decides which route is used, so the order does not matter.
+routes:
+  - name: Team A                  # required, unique
+    description: Team A alerts    # optional
+    owner: team-a                 # optional, free text: returned by GET /routes/match?routeKey=<key>
+    keys: [a, "service-a*"]       # "*" at the start or end is a wildcard
+    channels:
+      default: CXXXXXXXXXXX       # all alert types that are not listed
+      compliance: CXXXXXXXXXXY
+  - name: Team B
+    description: Team B alerts
+    owner: team-b
+    keys: [b]
+    channels:
+      default: CYYYYYYYYYYY

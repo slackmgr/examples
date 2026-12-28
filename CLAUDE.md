@@ -109,6 +109,8 @@ Both examples implement `types.Logger` using `zerolog`. The flexible example sup
 
 Alerts are routed to Slack channels via `routingRules` in `api-settings.yaml`. Rules match on `routeKey` using `equals`, `hasPrefix`, or `matchAll`. The last rule should always be a `matchAll` fallback.
 
+Alternatively, the file can have `routes`, `keySeparators` and `fallback` instead of `routingRules` (see `flexible/_sample_api-settings-routes.yaml`). `TestSampleAPISettings` validates both sample files.
+
 ### Sending test alerts
 
 ```sh

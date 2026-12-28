@@ -105,6 +105,28 @@ The optional `owner` (free text, typically a team, no default) lets other applic
 curl 'http://localhost:8080/mappings/match?routeKey=a-payments'
 ```
 
+### Routes
+
+Routes are a more compact alternative to `routingRules`, with one entry per team and a channel for each alert type. The longest matching key decides which route is used, regardless of the order:
+
+```yaml
+keySeparators: ["-", "/"]     # "a" also matches "a-foo" and "a/foo"
+
+fallback:
+  channels:
+    default: CZZZZZZZZZZZ
+
+routes:
+  - name: Team A
+    owner: team-a             # optional
+    keys: [a]
+    channels:
+      default: CXXXXXXXXXXX
+      compliance: CXXXXXXXXXXY
+```
+
+See [`flexible/_sample_api-settings-routes.yaml`](flexible/_sample_api-settings-routes.yaml) for a complete file, and the [core README](https://github.com/slackmgr/core#routes) for the rules. A file cannot have both formats. With routes, `GET /routes/match?routeKey=<key>` (or `ResolveRoute` in the go-client) returns the route, owner and channel.
+
 ## Slack mentions
 
 Mentions notify only in the alert `text` and in escalation `slackMentions`. Besides Slack's own syntax (`<@U…>`, `<!subteam^S…>`, `<!here>`, `<!channel>`), users can be mentioned by email address (`<@jane@example.com>`) and user groups by handle (`@oncall`): the API translates them before the alert is queued, within `API_MENTION_LOOKUP_TIMEOUT_MS`. Unknown addresses are posted as plain text, and a failed lookup never fails the alert. Each mention notifies at most once an hour per issue.
