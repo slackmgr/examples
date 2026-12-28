@@ -23,7 +23,6 @@ import (
 	managerconfig "github.com/slackmgr/core/config"
 	manager "github.com/slackmgr/core/manager"
 	"github.com/slackmgr/examples/flexible/config"
-	dynamodb "github.com/slackmgr/plugins/dynamodb"
 	postgres "github.com/slackmgr/plugins/postgres"
 	sqs "github.com/slackmgr/plugins/sqs"
 	"github.com/slackmgr/types"
@@ -106,11 +105,9 @@ func newSQSClient(ctx context.Context, cfg *config.AwsConfig, queueCfg *config.S
 }
 
 // newDatabase creates a new database client based on the provided configuration.
-// It supports DynamoDB and Postgres, depending on the DatabaseMode setting in the config.
+// Postgres is the only supported database, selected with the DatabaseMode setting in the config.
 func newDatabase(ctx context.Context, cfg *config.Config, logger *Logger) (types.DB, error) {
 	switch strings.ToLower(cfg.DatabaseMode) {
-	case "dynamodb":
-		return newDynamoDBClient(ctx, &cfg.Aws, logger)
 	case "postgres":
 		return newPostgresClient(ctx, &cfg.Postgres, logger)
 	case "":
@@ -170,34 +167,9 @@ func newPostgresClient(ctx context.Context, cfg *config.PostgresConfig, logger *
 	return client, nil
 }
 
-// newDynamoDBClient creates a new DynamoDB client based on the provided AWS configuration.
-// Only relevant if DynamoDB is used as the database.
-func newDynamoDBClient(ctx context.Context, cfg *config.AwsConfig, logger *Logger) (*dynamodb.Client, error) {
-	awsCfg, err := createAwsCfg(ctx, cfg, logger)
-	if err != nil {
-		return nil, err
-	}
-
-	client := dynamodb.New(awsCfg, cfg.DynamoDB.TableName)
-
-	if err := client.Connect(); err != nil {
-		return nil, fmt.Errorf("failed to connect to DynamoDB: %w", err)
-	}
-
-	logger.Infof("Connected to DynamoDB table %s", cfg.DynamoDB.TableName)
-
-	if err := client.Init(ctx, false); err != nil {
-		return nil, fmt.Errorf("failed to initialize DynamoDB client: %w", err)
-	}
-
-	logger.Infof("Initialized DynamoDB client for table %s", cfg.DynamoDB.TableName)
-
-	return client, nil
-}
-
 // createAwsCfg creates an AWS configuration based.
 // It handles static credentials, assumed roles, and default credentials.
-// Only relevant if AWS services (e.g., SQS, DynamoDB) are used.
+// Only relevant if AWS services (e.g., SQS) are used.
 func createAwsCfg(ctx context.Context, c *config.AwsConfig, logger *Logger) (*aws.Config, error) {
 	if c.Region == "" {
 		return &aws.Config{}, errors.New("cannot create AWS config with empty region")

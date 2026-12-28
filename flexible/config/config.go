@@ -68,7 +68,6 @@ type AwsConfig struct {
 	SqsEndpoint          string
 	AlertQueue           SqsQueueConfig
 	CommandQueue         SqsQueueConfig
-	DynamoDB             DynamoDBConfig
 }
 
 type SqsQueueConfig struct {
@@ -76,10 +75,6 @@ type SqsQueueConfig struct {
 	VisibilityTimeoutSeconds int32
 	MaxNumberOfMessages      int32
 	WaitTimeSeconds          int32
-}
-
-type DynamoDBConfig struct {
-	TableName string
 }
 
 type PostgresConfig struct {
@@ -150,9 +145,6 @@ func New() *Config {
 				VisibilityTimeoutSeconds: int32(GetEnvIntIfSet("AWS_SQS_COMMAND_QUEUE_VISIBILITY_TIMEOUT_SECONDS", 30)), // #nosec G115
 				MaxNumberOfMessages:      int32(GetEnvIntIfSet("AWS_SQS_COMMAND_QUEUE_MAX_NUMBER_OF_MESSAGES", 10)),     // #nosec G115
 				WaitTimeSeconds:          int32(GetEnvIntIfSet("AWS_SQS_COMMAND_QUEUE_WAIT_TIME_SECONDS", 20)),          // #nosec G115
-			},
-			DynamoDB: DynamoDBConfig{
-				TableName: GetEnvIfSet("AWS_DYNAMODB_TABLE_NAME", ""),
 			},
 		},
 		Postgres: PostgresConfig{

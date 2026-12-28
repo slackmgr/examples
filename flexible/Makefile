@@ -95,7 +95,7 @@ run-with-redis-queues-and-postgres: compile
 	POSTGRES_DATABASE=slack_manager \
 	./bin/$(APP)
 
-run-with-sqs-queues-and-dynamodb: compile
+run-with-sqs-queues-and-postgres: compile
 	LOG_JSON=false \
 	VERBOSE=true \
 	ENCRYPTION_KEY=$(ENCRYPTION_KEY) \
@@ -111,9 +111,13 @@ run-with-sqs-queues-and-dynamodb: compile
 	API_ALLOWED_BURST=20 \
 	REDIS_ADDR=localhost:6379 \
 	QUEUE_MODE=sqs \
-	DATABASE_MODE=dynamodb \
+	DATABASE_MODE=postgres \
+	POSTGRES_HOST=localhost \
+	POSTGRES_PORT=5432 \
+	POSTGRES_USER=postgres \
+	POSTGRES_PASSWORD=qwerty \
+	POSTGRES_DATABASE=slack_manager \
 	AWS_REGION=eu-north-1 \
-	AWS_DYNAMODB_TABLE_NAME=slack-manager \
 	AWS_SQS_ALERT_QUEUE_NAME=slack-manager-alerts.fifo \
 	AWS_SQS_COMMAND_QUEUE_NAME=slack-manager-commands.fifo \
 	./bin/$(APP)

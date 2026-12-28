@@ -11,7 +11,7 @@ Example host applications for [Slack Manager](https://github.com/slackmgr/core).
 | Example | Description |
 |---------|-------------|
 | [minimal](./minimal/) | In-memory queue, in-memory DB, no cache. For local testing and development only. |
-| [flexible](./flexible/) | Redis queue or SQS, Postgres or DynamoDB, Redis cache, Prometheus metrics. Production-ready starting point. |
+| [flexible](./flexible/) | Redis queue or SQS, Postgres, Redis cache, Prometheus metrics. Production-ready starting point. |
 
 ## Quick start
 
@@ -68,7 +68,7 @@ Key environment variables:
 | `SLACK_BOT_TOKEN` | — | Slack bot token (`xoxb-...`) |
 | `SLACK_APP_TOKEN` | — | Slack app-level token (`xapp-...`) |
 | `QUEUE_MODE` | `redis` | `redis`, `sqs`, or `in-memory` |
-| `DATABASE_MODE` | `postgres` | `postgres` or `dynamodb` |
+| `DATABASE_MODE` | `postgres` | `postgres` (the only option) |
 | `REDIS_ADDR` | — | Redis address (e.g. `localhost:6379`) |
 | `ENABLE_METRICS` | `true` | Expose Prometheus metrics on `METRICS_PORT` |
 | `METRICS_PORT` | `9090` | Port for `/metrics` endpoint |
@@ -207,7 +207,7 @@ See the [core README](https://github.com/slackmgr/core#authentication) for all d
 
 - [slackmgr/core](https://github.com/slackmgr/core) — the core library embedded by these examples
 - [slackmgr/go-client](https://github.com/slackmgr/go-client) — Go client for sending alerts to a running instance
-- [slackmgr/plugins](https://github.com/slackmgr/plugins) — database and queue plugins (SQS, DynamoDB, Postgres, Pub/Sub) and the OIDC authenticator
+- [slackmgr/plugins](https://github.com/slackmgr/plugins) — database and queue plugins (SQS, Postgres, Pub/Sub) and the OIDC authenticator
 - [slackmgr/types](https://github.com/slackmgr/types) — shared interfaces and domain types
 
 ## License

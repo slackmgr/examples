@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This repository contains example applications demonstrating how to use the `slackmgr` (Slack Manager) library. There are two examples:
 
 - **`minimal/`** — A bare-bones integration using in-memory queue, in-memory DB, and no cache. Intended for testing and development only.
-- **`flexible/`** — A production-ready integration with pluggable backends (Redis/SQS queues, Postgres/DynamoDB database, Redis cache, Prometheus metrics, hot-reloadable settings).
+- **`flexible/`** — A production-ready integration with pluggable backends (Redis/SQS queues, Postgres database, Redis cache, Prometheus metrics, hot-reloadable settings).
 
 Each example is a standalone Go module with its own `go.mod`.
 
@@ -89,7 +89,7 @@ The flexible example demonstrates swapping backends via env vars:
 | Concern | Env var | Options |
 |---|---|---|
 | Queue backend | `QUEUE_MODE` | `redis`, `sqs`, `in-memory` |
-| Database | `DATABASE_MODE` | `postgres`, `dynamodb` |
+| Database | `DATABASE_MODE` | `postgres` |
 | Cache | hardcoded Redis | — |
 | Channel locking | hardcoded Redis | `NoopChannelLocker` for single-instance |
 | Metrics | `ENABLE_METRICS` | Prometheus on `METRICS_PORT` (default 9090) |
