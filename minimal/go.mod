@@ -4,8 +4,8 @@ go 1.26.10
 
 require (
 	github.com/rs/zerolog v1.35.1
-	github.com/slackmgr/core v0.48.0
-	github.com/slackmgr/types v0.24.0
+	github.com/slackmgr/core v0.48.2
+	github.com/slackmgr/types v0.25.0
 	golang.org/x/sync v0.25.0
 )
 
