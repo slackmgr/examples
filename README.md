@@ -207,7 +207,7 @@ See the [core README](https://github.com/slackmgr/core#authentication) for all d
 
 - [slackmgr/core](https://github.com/slackmgr/core) — the core library embedded by these examples
 - [slackmgr/go-client](https://github.com/slackmgr/go-client) — Go client for sending alerts to a running instance
-- [slackmgr/plugins](https://github.com/slackmgr/plugins) — database and queue plugins (SQS, Postgres, Pub/Sub) and the OIDC authenticator
+- [slackmgr/plugins](https://github.com/slackmgr/plugins) — queue plugins (SQS, Pub/Sub) and the OIDC authenticator
 - [slackmgr/types](https://github.com/slackmgr/types) — shared interfaces and domain types
 
 ## License

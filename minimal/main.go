@@ -14,6 +14,7 @@ import (
 	managerconfig "github.com/slackmgr/core/config"
 	managerpkg "github.com/slackmgr/core/manager"
 	api "github.com/slackmgr/core/restapi"
+	"github.com/slackmgr/core/storage"
 	"github.com/slackmgr/types"
 	"golang.org/x/sync/errgroup"
 )
@@ -43,7 +44,7 @@ func mainImpl() (retErr error) {
 	commandQueue := types.NewInMemoryFifoQueue("commands", 1000, 5*time.Second)
 
 	// Create an in-memory database. Do not use this in production!
-	db := types.NewInMemoryDB()
+	db := storage.NewInMemoryDB()
 
 	// Create a minimal manager config.
 	managerCfg := managerconfig.NewDefaultManagerConfig()

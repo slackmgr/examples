@@ -14,7 +14,6 @@ require (
 	github.com/rs/zerolog v1.35.1
 	github.com/slackmgr/core v0.48.2
 	github.com/slackmgr/plugins/oidc v0.2.2
-	github.com/slackmgr/plugins/postgres v0.11.1
 	github.com/slackmgr/plugins/sqs v0.3.4
 	github.com/slackmgr/types v0.25.0
 	github.com/stretchr/testify v1.12.1

@@ -22,8 +22,8 @@ import (
 	redis "github.com/redis/go-redis/v9"
 	managerconfig "github.com/slackmgr/core/config"
 	manager "github.com/slackmgr/core/manager"
+	"github.com/slackmgr/core/postgres"
 	"github.com/slackmgr/examples/flexible/config"
-	postgres "github.com/slackmgr/plugins/postgres"
 	sqs "github.com/slackmgr/plugins/sqs"
 	"github.com/slackmgr/types"
 	"gopkg.in/yaml.v2"
@@ -106,7 +106,7 @@ func newSQSClient(ctx context.Context, cfg *config.AwsConfig, queueCfg *config.S
 
 // newDatabase creates a new database client based on the provided configuration.
 // Postgres is the only supported database, selected with the DatabaseMode setting in the config.
-func newDatabase(ctx context.Context, cfg *config.Config, logger *Logger) (types.DB, error) {
+func newDatabase(ctx context.Context, cfg *config.Config, logger *Logger) (manager.DB, error) {
 	switch strings.ToLower(cfg.DatabaseMode) {
 	case "postgres":
 		return newPostgresClient(ctx, &cfg.Postgres, logger)
