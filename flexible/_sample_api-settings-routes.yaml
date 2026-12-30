@@ -19,6 +19,7 @@ routes:
   - name: Team A                  # required, unique
     description: Team A alerts    # optional
     owner: team-a                 # optional, free text: returned by GET /routes/match?routeKey=<key>
+    domain: Domain A              # optional, free text, like owner (core v0.51.0 or later)
     keys: [a, "service-a*"]       # "*" at the start or end is a wildcard
     channels:
       default: CXXXXXXXXXXX       # all alert types that are not listed
@@ -26,6 +27,7 @@ routes:
   - name: Team B
     description: Team B alerts
     owner: team-b
+    domain: Domain B
     keys: [b]
     channels:
       default: CYYYYYYYYYYY

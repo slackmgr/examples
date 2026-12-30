@@ -87,7 +87,7 @@ Settings files (`api-settings.yaml`, `manager-settings.yaml`) are hot-reloaded e
 `api-settings.yaml` is parsed strictly: misspelled fields, unquoted numbers and channel names instead of IDs are errors. An invalid file stops the application at startup. At runtime it is logged as an error, and the current settings are kept. Check a file before using it:
 
 ```bash
-go run github.com/slackmgr/core/cmd/check-routing@v0.50.0 -strict api-settings.yaml
+go run github.com/slackmgr/core/cmd/check-routing@v0.51.0 -strict api-settings.yaml
 ```
 
 ## Alert routing
@@ -125,13 +125,14 @@ fallback:
 routes:
   - name: Team A
     owner: team-a             # optional
+    domain: Domain A          # optional
     keys: [a]
     channels:
       default: CXXXXXXXXXXX
       compliance: CXXXXXXXXXXY
 ```
 
-See [`flexible/_sample_api-settings-routes.yaml`](flexible/_sample_api-settings-routes.yaml) for a complete file, and the [core README](https://github.com/slackmgr/core#routes) for the rules. A file cannot have both formats. With routes, `GET /routes/match?routeKey=<key>` (or `ResolveRoute` in the go-client) returns the route, owner and channel.
+See [`flexible/_sample_api-settings-routes.yaml`](flexible/_sample_api-settings-routes.yaml) for a complete file, and the [core README](https://github.com/slackmgr/core#routes) for the rules. A file cannot have both formats. With routes, `GET /routes/match?routeKey=<key>` (or `ResolveRoute` in the go-client) returns the route, owner, domain and channel. The `domain` is free text that does not affect routing, and requires core v0.51.0 or later.
 
 ## Slack mentions
 
