@@ -223,7 +223,8 @@ func readManagerSettings(filename string) (*managerconfig.ManagerSettings, strin
 	return &settings, hash(settingsYaml), nil
 }
 
-// readAPISettings reads and unmarshals the API settings from the specified yaml file.
+// readAPISettings reads, parses and validates the API settings from the specified yaml file. It rejects what a general
+// yaml library ignores or converts, such as misspelled fields, by the same rules as the check-routing command in core.
 // It also returns a hash of the settings for change detection, for hot-reloading purposes.
 func readAPISettings(filename string) (*managerconfig.APISettings, string, error) {
 	settingsYaml, err := os.ReadFile(filepath.Clean(filename))
@@ -231,13 +232,13 @@ func readAPISettings(filename string) (*managerconfig.APISettings, string, error
 		return nil, "", fmt.Errorf("failed to read API settings file %s: %w", filename, err)
 	}
 
-	var settings managerconfig.APISettings
-
-	if err := yaml.Unmarshal(settingsYaml, &settings); err != nil {
-		return nil, "", fmt.Errorf("failed to unmarshal API settings from %s: %w", filename, err)
+	// Nothing is logged here, since the file is read every 10 seconds. The API server logs the settings when it uses them.
+	settings, err := managerconfig.ParseAPISettings(settingsYaml, &types.NoopLogger{})
+	if err != nil {
+		return nil, "", fmt.Errorf("failed to parse API settings from %s: %w", filename, err)
 	}
 
-	return &settings, hash(settingsYaml), nil
+	return settings, hash(settingsYaml), nil
 }
 
 func hash(input []byte) string {

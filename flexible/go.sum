@@ -172,8 +172,8 @@ github.com/segmentio/ksuid v1.0.4 h1:sBo2BdShXjmcugAMwjugoGUdUV0pcxY5mW4xKRn3v4c
 github.com/segmentio/ksuid v1.0.4/go.mod h1:/XUiZBD3kVx5SmUOl55voK5yeAbBNNIed+2O73XgrPE=
 github.com/slack-go/slack v0.36.0 h1:YZTAijN2MWhKgpH22kxcygiRK+V9N+UW8yXlPIMpoOo=
 github.com/slack-go/slack v0.36.0/go.mod h1:D7yMVdS5Yidk5fDP+U6aySggGrRV9Gzs5L5nr7C5DoM=
-github.com/slackmgr/core v0.49.0 h1:OBbNGbkfak4oKaulm1Hpj7wQen/bFcesziZguiP/JjI=
-github.com/slackmgr/core v0.49.0/go.mod h1:GSQFrlLR13m/vgMmNh1uY7tXg1rL/dLOyPvV5fFX/q4=
+github.com/slackmgr/core v0.50.0 h1:XV9WDW9VmQTEyybzvit7ZlNm4bLHPzx0wBH9H/ncn/I=
+github.com/slackmgr/core v0.50.0/go.mod h1:0obFgOmSm1gMKFzB9DAyR1Jg7hkm9SVYy7xDRuos5A8=
 github.com/slackmgr/plugins/oidc v0.2.2 h1:LmSlOzLFyTdpr2mJPSropjuAtcNVr9RKXnEmL7JD3sI=
 github.com/slackmgr/plugins/oidc v0.2.2/go.mod h1:CT/JFdnqiFItazZ8sgK3ZSAsC5fXpl8bzyJ3iJ6egxk=
 github.com/slackmgr/plugins/sqs v0.3.4 h1:hEpO7EKbRc7D1lJgNEHOY10eJ/HQ1OmD2MjA2q78nl0=

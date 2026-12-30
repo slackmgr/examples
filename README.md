@@ -84,6 +84,12 @@ Key environment variables:
 
 Settings files (`api-settings.yaml`, `manager-settings.yaml`) are hot-reloaded every 10 seconds — no restart needed when changing routing rules or admin lists.
 
+`api-settings.yaml` is parsed strictly: misspelled fields, unquoted numbers and channel names instead of IDs are errors. An invalid file stops the application at startup. At runtime it is logged as an error, and the current settings are kept. Check a file before using it:
+
+```bash
+go run github.com/slackmgr/core/cmd/check-routing@v0.50.0 -strict api-settings.yaml
+```
+
 ## Alert routing
 
 Alerts are routed to Slack channels via `routingRules` in `api-settings.yaml`. Rules match on the `routeKey` field of the alert using `equals`, `hasPrefix`, or `matchAll`. Always include a `matchAll` fallback rule.

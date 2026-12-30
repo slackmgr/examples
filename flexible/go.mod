@@ -12,7 +12,7 @@ require (
 	github.com/prometheus/client_golang v1.25.0
 	github.com/redis/go-redis/v9 v9.23.0
 	github.com/rs/zerolog v1.35.1
-	github.com/slackmgr/core v0.49.0
+	github.com/slackmgr/core v0.50.0
 	github.com/slackmgr/plugins/oidc v0.2.2
 	github.com/slackmgr/plugins/sqs v0.3.4
 	github.com/slackmgr/types v0.26.0
