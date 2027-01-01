@@ -52,20 +52,7 @@ Linting uses golangci-lint v2 with config in `.golangci.yaml` at the repo root. 
 
 ## Code Quality Requirements
 
-**CRITICAL:** Before committing any changes, you MUST ensure both `make test` and `make lint` pass without errors. This applies to ALL changes, regardless of who made them (human, Claude, or other tools/linters).
-
-```bash
-# Always run before committing:
-make test    # Must pass: gosec, go fmt, go test (with race detector), go vet
-make lint    # Must pass: golangci-lint with zero issues
-```
-
-If either command fails:
-1. Fix all reported issues
-2. Re-run both commands to verify
-3. Only commit after both pass
-
-This ensures code quality, prevents broken releases, and maintains consistency across the codebase.
+Before committing, `make test` and `make lint` must both pass with zero issues. This covers every change in the commit, whoever made it (human, Claude or a tool).
 
 ## Keeping Documentation in Sync
 
